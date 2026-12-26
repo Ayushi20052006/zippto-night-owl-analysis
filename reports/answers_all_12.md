@@ -1,7 +1,7 @@
 # Zippto Night Owl — Complete Answers (Questions 1–12)
 
 All metrics are computed on the cleaned dataset produced by `src/data_cleaning.py` and audited across notebooks `02`–`06`.
-PostgreSQL-compatible SQL queries for every question live in `sql/02_all_questions.sql`.
+PostgreSQL-compatible SQL queries for every question live in `sql/all_questions.sql`.
 
 **Shared definitions (`questions.md`):**
 - **Night:** orders placed `00:00:00`–`03:59:59` IST (`hour_ist < 4`). Everything else is **day**.
@@ -15,18 +15,18 @@ PostgreSQL-compatible SQL queries for every question live in `sql/02_all_questio
 
 | # | Question | Answer | Source |
 |---|----------|--------|--------|
-| **1** | How many **delivered orders** are there after cleaning (all 16 weeks)? | **`316,981`** (`2026-08-03 06:00:31` to `2026-11-22 23:59:33` IST) | `sql/02_all_questions.sql` · `notebooks/03_q1_q2_analysis.ipynb` |
-| **2** | What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities. | **1. Bengaluru:** ₹32,123,771.74 (33.77%)<br>**2. Mumbai:** ₹29,164,027.49 (30.66%)<br>**3. Gurugram:** ₹17,017,372.66 (17.89%)<br>**4. Hyderabad:** ₹16,815,852.52 (17.68%)<br>**Total:** **₹95,121,024.41** | `sql/02_all_questions.sql` · `notebooks/03_q1_q2_analysis.ipynb` |
-| **3** | What **share of orders** since launch are night orders (%)? | **`16.89%`** (`29,343` night of `173,726` total; day = `144,383` / `83.11%`) | `sql/02_all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
-| **4** | What is the **average order value** (GMV) of night and day orders since launch? | **Night:** **₹475.08** (median ₹429.37)<br>**Day:** **₹575.30** (median ₹519.79) | `sql/02_all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
-| **5** | What is the **on-time %** (delivered within promised minutes) for night and day since launch? | **Night:** **`80.31%`** (`23,566 / 29,343`)<br>**Day:** **`66.58%`** (`96,136 / 144,383`) | `sql/02_all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
-| **6** | What is the **contribution margin per order** for night and day since launch? | **Night:** **`-₹21.52`** (`₹113.71` rev − `₹58.00` rider − `₹7.00` pkg − `₹70.23` store cost)<br>**Day:** **`+₹97.17`** (`₹138.99` rev − `₹34.81` rider − `₹7.00` pkg) | `sql/02_all_questions.sql` · `notebooks/05_q6_to_q7_unit_economics.ipynb` |
-| **7** | Which **city** has the most negative contribution margin per night order? | **Hyderabad** at **`-₹52.14` / night order** (total `-₹263,896.17`)<br>Ranking: Hyderabad (`-₹52.14`) < Gurugram (`-₹50.65`) < Mumbai (`-₹9.41`) < Bengaluru (`-₹1.77`) | `sql/02_all_questions.sql` · `notebooks/05_q6_to_q7_unit_economics.ipynb` |
-| **8** | What is the **night repeat rate** (≥2 night orders among customers with ≥1 since launch)? | **`85.72%`** (`7,687 / 8,968` night customers) | `sql/02_all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
-| **9** | What is the **refund rate** (refunded GMV as % of GMV) for night and day since launch? | **Night:** **`2.72%`** (`₹378,998.28 / ₹13,940,154.26`)<br>**Day:** **`1.81%`** (`₹1,503,782.75 / ₹83,063,651.18`) | `sql/02_all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
-| **10** | How many **duplicate order rows** did you remove? | **`3,702`** (`1,133` exact raw + `1,022` city-spelling-only + `1,547` cross-system `app` IST vs `legacy_pos` UTC) | `sql/02_all_questions.sql` · `notebooks/02_data_cleaning.ipynb` |
-| **11** | How many **raw rows** have timestamps stamped in UTC? | **`102,224`** (`source_system == 'legacy_pos'`, all ending in `Z`) | `sql/02_all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
-| **12** | Experiment: **night orders per assigned user** (`free_delivery` vs `control`) and **% lift**? | **Free delivery:** **`0.7467`** (`15,754 / 21,098`)<br>**Control:** **`0.6501`** (`13,589 / 20,902`)<br>**Lift:** **`+14.85%`** (`+0.0966`, 95% CI `[0.0670, 0.1262]`, Welch `t = 6.39`, `p = 1.64 × 10⁻¹⁰`) | `sql/02_all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
+| **1** | How many **delivered orders** are there after cleaning (all 16 weeks)? | **`316,981`** (`2026-08-03 06:00:31` to `2026-11-22 23:59:33` IST) | `sql/all_questions.sql` · `notebooks/03_q1_q2_analysis.ipynb` |
+| **2** | What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities. | **1. Bengaluru:** ₹32,123,771.74 (33.77%)<br>**2. Mumbai:** ₹29,164,027.49 (30.66%)<br>**3. Gurugram:** ₹17,017,372.66 (17.89%)<br>**4. Hyderabad:** ₹16,815,852.52 (17.68%)<br>**Total:** **₹95,121,024.41** | `sql/all_questions.sql` · `notebooks/03_q1_q2_analysis.ipynb` |
+| **3** | What **share of orders** since launch are night orders (%)? | **`16.89%`** (`29,343` night of `173,726` total; day = `144,383` / `83.11%`) | `sql/all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
+| **4** | What is the **average order value** (GMV) of night and day orders since launch? | **Night:** **₹475.08** (median ₹429.37)<br>**Day:** **₹575.30** (median ₹519.79) | `sql/all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
+| **5** | What is the **on-time %** (delivered within promised minutes) for night and day since launch? | **Night:** **`80.31%`** (`23,566 / 29,343`)<br>**Day:** **`66.58%`** (`96,136 / 144,383`) | `sql/all_questions.sql` · `notebooks/04_q3_to_q5_orders_and_sla.ipynb` |
+| **6** | What is the **contribution margin per order** for night and day since launch? | **Night:** **`-₹21.52`** (`₹113.71` rev − `₹58.00` rider − `₹7.00` pkg − `₹70.23` store cost)<br>**Day:** **`+₹97.17`** (`₹138.99` rev − `₹34.81` rider − `₹7.00` pkg) | `sql/all_questions.sql` · `notebooks/05_q6_to_q7_unit_economics.ipynb` |
+| **7** | Which **city** has the most negative contribution margin per night order? | **Hyderabad** at **`-₹52.14` / night order** (total `-₹263,896.17`)<br>Ranking: Hyderabad (`-₹52.14`) < Gurugram (`-₹50.65`) < Mumbai (`-₹9.41`) < Bengaluru (`-₹1.77`) | `sql/all_questions.sql` · `notebooks/05_q6_to_q7_unit_economics.ipynb` |
+| **8** | What is the **night repeat rate** (≥2 night orders among customers with ≥1 since launch)? | **`85.72%`** (`7,687 / 8,968` night customers) | `sql/all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
+| **9** | What is the **refund rate** (refunded GMV as % of GMV) for night and day since launch? | **Night:** **`2.72%`** (`₹378,998.28 / ₹13,940,154.26`)<br>**Day:** **`1.81%`** (`₹1,503,782.75 / ₹83,063,651.18`) | `sql/all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
+| **10** | How many **duplicate order rows** did you remove? | **`3,702`** (`1,133` exact raw + `1,022` city-spelling-only + `1,547` cross-system `app` IST vs `legacy_pos` UTC) | `sql/all_questions.sql` · `notebooks/02_data_cleaning.ipynb` |
+| **11** | How many **raw rows** have timestamps stamped in UTC? | **`102,224`** (`source_system == 'legacy_pos'`, all ending in `Z`) | `sql/all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
+| **12** | Experiment: **night orders per assigned user** (`free_delivery` vs `control`) and **% lift**? | **Free delivery:** **`0.7467`** (`15,754 / 21,098`)<br>**Control:** **`0.6501`** (`13,589 / 20,902`)<br>**Lift:** **`+14.85%`** (`+0.0966`, 95% CI `[0.0670, 0.1262]`, Welch `t = 6.39`, `p = 1.64 × 10⁻¹⁰`) | `sql/all_questions.sql` · `notebooks/06_q8_to_q12_retention_quality_experiment.ipynb` |
 
 ---
 
